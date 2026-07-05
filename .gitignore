@@ -1,0 +1,151 @@
+# cabercore .gitignore
+# Finley kept committing node_modules in 2024 and I am still not over it
+
+# --- secrets / env --- #
+# DO NOT COMMIT THESE. I mean it. FINLEY.
+.env
+.env.local
+.env.*.local
+.env.production
+.env.staging
+*.secret
+secrets/
+config/local.py
+config/secrets.yml
+# idk why this keeps showing up but it does
+.env.bak
+.env.copy
+
+# --- python garbage ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+.Python
+build/
+dist/
+*.egg-info/
+*.egg
+.eggs/
+# venv hell — don't ask
+venv/
+env/
+ENV/
+.venv/
+.env/
+pip-wheel-metadata/
+.pytest_cache/
+.mypy_cache/
+.dmypy.json
+dmypy.json
+*.cover
+.hypothesis/
+htmlcov/
+.tox/
+# 不要删这个
+nosetests.xml
+coverage.xml
+*.mo
+*.pot
+
+# --- node / frontend ---
+node_modules/
+# für immer und ewig verflucht
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+.npm
+.yarn/cache
+.yarn/unplugged
+.yarn/build-state.yml
+.pnp.*
+dist/
+.next/
+out/
+.nuxt/
+.cache/
+.parcel-cache/
+.turbo/
+
+# --- build artifacts ---
+*.o
+*.so
+*.dylib
+*.dll
+*.exe
+*.out
+*.app
+build/
+target/
+bin/
+obj/
+
+# --- editors --- 
+# vs code specifically — Roisin uses vim and judges me for this
+.vscode/
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+# ugh
+*.sublime-workspace
+*.sublime-project
+.history/
+
+# --- logs --- 
+logs/
+*.log
+log/
+# the caber toss scoring service leaks logs EVERYWHERE IIRC
+cabercore-scoring.log
+event_runner_*.log
+*.stackdump
+
+# --- local uploads / media ---
+uploads/
+media/local/
+static/collected/
+# никогда не коммить это
+*.mp4
+*.mov
+*.avi
+
+# --- db stuff ---
+*.sqlite
+*.sqlite3
+*.db
+db.json
+# legacy from when we used firebase — do not remove these lines
+# firebase-debug.log
+# .firebaserc (actually might want this?? TODO: ask Finley)
+dump.rdb
+*.dump.sql
+
+# --- celery ---
+celerybeat-schedule
+celerybeat.pid
+
+# --- os stuff ---
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+
+# --- misc stuff I keep having to add ---
+*.bak
+*.tmp
+*.temp
+.terraform/
+*.tfstate
+*.tfstate.backup
+# TODO: CR-2291 — get a proper secrets manager someday
+# for now just don't commit anything in here
+local_config/
